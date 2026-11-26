@@ -1,26 +1,219 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0b0d10;
+  --color-ink-2: #1e2227;
+  --color-ink-3: #3a414a;
+  --color-muted: #6b7280;
+  --color-line: #e8ebf0;
+  --color-line-strong: #d6dbe3;
+  --color-paper: #ffffff;
+  --color-paper-2: #f6f7f9;
+  --color-accent: #1f6feb;
+  --color-accent-pressed: #1557c2;
+  --color-danger: #c62f2f;
+  --color-success: #0f7a3b;
+  --color-wa: #25d366;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --tracking-headline: -0.03em;
+  --tracking-title: -0.02em;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  color-scheme: light dark;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Prevent iOS double-tap zoom + tap delay on interactive elements */
+a,
+button,
+[role="button"],
+input,
+select,
+textarea,
+summary {
+  touch-action: manipulation;
+}
+
+/* Hover styles only on actual hover-capable pointers */
+@media (hover: none) {
+  .hover\:bg-paper-2:hover {
+    background-color: transparent;
   }
 }
 
+/* iOS Safari: input font-size < 16px zooms the viewport on focus. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Safe area helpers (notch + home indicator) */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pb-nav {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+}
+.min-h-dvh-safe {
+  min-height: 100dvh;
+}
+
+/* Hide scrollbar on horizontally scrolling chip rows */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dark mode tokens — applied via system preference OR explicit data-theme="dark".
+   data-theme="light" short-circuits even if the OS prefers dark. */
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  /* intentionally empty — the dark overrides live inside the media query,
+     and inside the explicit [data-theme="dark"] block below. */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-ink: #f5f6f7;
+    --color-ink-2: #e2e5ea;
+    --color-ink-3: #b1b7c0;
+    --color-muted: #8b93a0;
+    --color-line: #2a2f37;
+    --color-line-strong: #3b414b;
+    --color-paper: #0a0b0d;
+    --color-paper-2: #141618;
+    --color-accent: #4a8cf0;
+    --color-accent-pressed: #1f6feb;
+    --color-danger: #ff6d6d;
+    --color-success: #46c67a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-ink: #f5f6f7;
+  --color-ink-2: #e2e5ea;
+  --color-ink-3: #b1b7c0;
+  --color-muted: #8b93a0;
+  --color-line: #2a2f37;
+  --color-line-strong: #3b414b;
+  --color-paper: #0a0b0d;
+  --color-paper-2: #141618;
+  --color-accent: #4a8cf0;
+  --color-accent-pressed: #1f6feb;
+  --color-danger: #ff6d6d;
+  --color-success: #46c67a;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+/* Orchestrated entrance — staggered fade+rise on first paint */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 560ms var(--ease-out-soft) forwards;
+}
+
+.rise-1 {
+  animation-delay: 60ms;
+}
+.rise-2 {
+  animation-delay: 140ms;
+}
+.rise-3 {
+  animation-delay: 220ms;
+}
+.rise-4 {
+  animation-delay: 300ms;
+}
+.rise-5 {
+  animation-delay: 380ms;
+}
+
+/* Scroll-triggered reveal: sections start hidden; IO toggles .is-in */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 600ms var(--ease-out-soft),
+    transform 600ms var(--ease-out-soft);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Thin faux-grid line used once in hero for structural accent */
+.hero-rule {
+  background-image: linear-gradient(
+    to right,
+    transparent 0 calc(50% - 0.5px),
+    var(--color-line) calc(50% - 0.5px) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px) 100%
+  );
 }

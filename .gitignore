@@ -33,6 +33,19 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# agent / tooling config — boleh berisi referensi token via ${VAR}.
+# Dikunci di-gitignore supaya developer tidak sengaja commit versi dengan
+# token yang sudah di-inline.
+.mcp.json
+.claude/settings.local.json
+
+# agent / internal docs — tidak perlu di repo publik.
+# AGENTS.md ditulis ulang oleh `next dev`, SECURITY.md dan TEMPLATE_CONTRACT.md
+# adalah catatan internal.
+AGENTS.md
+SECURITY.md
+TEMPLATE_CONTRACT.md
+
 # vercel
 .vercel
 

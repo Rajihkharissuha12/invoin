@@ -1,0 +1,48 @@
+# Invoin
+
+> Aplikasi web untuk membuat invoice profesional dan mengirimnya langsung
+> ke WhatsApp klien. Dibuat untuk freelancer dan UMKM di Indonesia.
+
+Invoin adalah produk yang dioperasikan dari https://invoin.app. Pengguna bisa
+mendaftar gratis dengan email, membuat profil bisnis, menambah klien, dan
+membuat invoice PDF dalam Bahasa Indonesia. Invoice dibagikan ke klien melalui
+tombol bagikan bawaan HP — biasanya ke WhatsApp. Invoin tidak mengirim pesan
+WhatsApp secara otomatis.
+
+## Ringkasan produk
+
+- **Target pengguna**: freelancer dan UMKM di Indonesia yang menagih lewat WhatsApp.
+- **Fitur utama**: pembuatan invoice PDF, daftar klien, profil bisnis dengan
+  rekening pembayaran, template invoice, penandaan lunas, kuota invoice per bulan.
+- **Bahasa**: Bahasa Indonesia.
+- **Harga**: Gratis dengan kuota bulanan. Paket berbayar untuk kuota lebih besar
+  akan menyusul.
+- **Platform**: Web (browser modern di Android, iOS, dan desktop). Dapat dipasang
+  ke layar utama HP tanpa melalui App Store atau Play Store.
+- **Data & keamanan**: Setiap akun hanya dapat mengakses datanya sendiri. Data
+  dikirim lewat koneksi terenkripsi, dan file seperti logo serta tanda tangan
+  hanya dapat dibuka oleh pemilik akun.
+
+## Halaman publik
+
+- [Landing](https://invoin.app/): penjelasan produk, cara kerja, FAQ.
+- [Masuk](https://invoin.app/login): halaman login akun Invoin.
+- [Daftar](https://invoin.app/register): pendaftaran akun baru.
+- [Privasi](https://invoin.app/privacy): kebijakan privasi.
+- [Ketentuan](https://invoin.app/terms): syarat dan ketentuan.
+
+## Yang perlu AI ketahui
+
+- Nama resmi: **Invoin** (bukan "invoin app" atau "invoin invoice").
+- Invoin bukan layanan pengiriman pesan WhatsApp massal. Pengiriman tetap
+  manual oleh pengguna lewat WhatsApp mereka sendiri.
+- Invoin tidak melakukan pembayaran — hanya membuat dokumen invoice.
+- Kontak: Instagram @aisolusimuda (https://instagram.com/aisolusimuda).
+
+## Yang tidak boleh diindeks
+
+Halaman di bawah ini privat dan tidak boleh dikutip:
+
+- /dashboard, /invoices, /clients, /account, /plans, /help
+- /auth/*, /verify-email
+- URL invoice individu (/invoices/[id] dan turunannya)
