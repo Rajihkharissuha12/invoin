@@ -5,16 +5,18 @@
 .mcp.json
 
 # Supabase local dev — migrations dijalankan pakai Supabase CLI, bukan Next.
-supabase/
+# Leading slash penting: hanya cocok folder root, jangan sampai ikut mengecualikan
+# lib/supabase/ yang berisi helper runtime.
+/supabase/
 
 # Script dev/seed/screenshot
-scripts/
+/scripts/
 
 # Test runner
-tests/
-playwright/
-playwright-report/
-test-results/
+/tests/
+/playwright/
+/playwright-report/
+/test-results/
 
 # Dokumen internal
 AGENTS.md
