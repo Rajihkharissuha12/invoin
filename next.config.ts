@@ -28,8 +28,12 @@ const csp = [
   `img-src 'self' data: blob: ${supabaseImgSrc}`,
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
+  // Next.js 16 streaming RSC meng-inline script untuk flight data & hydration.
+  // Tanpa 'unsafe-inline', inline bootstrap diblokir → komponen 'use client'
+  // (Reveal, FAQ, Nav, dll) tidak hydrate dan tampil 'mati'. 'unsafe-eval'
+  // sengaja hanya dibolehkan di dev untuk HMR.
   isProd
-    ? "script-src 'self'"
+    ? "script-src 'self' 'unsafe-inline'"
     : "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
   // Supabase local + hosted auth/storage/realtime
   "connect-src 'self' http://127.0.0.1:54321 http://localhost:54321 ws://127.0.0.1:54321 ws://localhost:54321 https://*.supabase.co wss://*.supabase.co",
