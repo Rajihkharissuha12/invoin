@@ -1,0 +1,27 @@
+# Dev-only + non-runtime artefacts yang tidak perlu ikut dibuild di Vercel.
+
+# Agent & tooling config lokal
+.claude/
+.mcp.json
+
+# Supabase local dev — migrations dijalankan pakai Supabase CLI, bukan Next.
+supabase/
+
+# Script dev/seed/screenshot
+scripts/
+
+# Test runner
+tests/
+playwright/
+playwright-report/
+test-results/
+
+# Dokumen internal
+AGENTS.md
+SECURITY.md
+TEMPLATE_CONTRACT.md
+
+# Local env (seharusnya sudah gitignored, double safety)
+.env
+.env.local
+.env.*.local
